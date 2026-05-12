@@ -1,0 +1,34 @@
+{
+    "schemaVersion": 1,
+    "id": "nexus",
+    "version": "${version}",
+    "name": "Nexus",
+    "description": "Nexus Utilities is a collection of utility functions for minecraft 1.21",
+    "authors": [
+        "Harshit"
+    ],
+    "contact": {
+        "homepage": "https://modrinth.com",
+        "sources": "https://github.com/your-repo"
+    },
+    "license": "CC0-1.0",
+    "icon": "assets/nexus/icon.png",
+    "environment": "client",
+    "entrypoints": {
+		"main": [
+    "com.mod.nexus.Nexus"
+  ],
+        "client": [
+            "com.mod.nexus.NexusClient"
+        ]
+    },
+    "mixins": [
+        "nexus.mixins.json"
+    ],
+    "depends": {
+        "fabricloader": ">=0.19.2",
+        "minecraft": "~1.21",
+        "java": ">=21",
+        "fabric-api": "*"
+    }
+}
