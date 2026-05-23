@@ -1,4 +1,5 @@
 package com.mod.nexus;
+import com.mod.nexus.networking.NexusNetworking;
 import com.mod.nexus.networking.PingPayload;
 import com.mod.nexus.networking.StatePayload;
 import net.fabricmc.api.ModInitializer;
@@ -17,6 +18,7 @@ public static final Identifier PLOP_ID = Identifier.of("nexus", "plop");
 public static final SoundEvent PLOP_SOUND = SoundEvent.of(PLOP_ID);
 @Override
 public void onInitialize(){
+NexusNetworking.register();
 Registry.register(Registries.SOUND_EVENT, PLOP_ID, PLOP_SOUND);
 PayloadTypeRegistry.playC2S().register(PingPayload.ID, PingPayload.CODEC);
 PayloadTypeRegistry.playS2C().register(PingPayload.ID, PingPayload.CODEC);
