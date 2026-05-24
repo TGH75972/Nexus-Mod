@@ -13,7 +13,7 @@
     },
     "license": "CC0-1.0",
     "icon": "assets/nexus/icon.png",
-    "environment": "client",
+    "environment": "*",
     "entrypoints": {
 		"main": [
     "com.mod.nexus.Nexus"

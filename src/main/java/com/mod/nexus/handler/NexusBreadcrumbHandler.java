@@ -19,22 +19,21 @@ public Crumb(Vec3d pos, int color, long timestamp){
 this.pos = pos;
 this.color = color;
 this.timestamp = timestamp;
-  }
+ }
 }
 public static final List<Crumb> CRUMBS = new ArrayList<>();
-public static final long LIFETIME = 1200000L; 
+public static final long LIFETIME = 1200000L;
 public static void clientTick(MinecraftClient client){
-if(client.player == null) 
+if(client.player == null)
 return;
 long currentTime = System.currentTimeMillis();
 while(NexusClient.breadcrumbToggleKey.wasPressed()){
 enabled = !enabled;
 client.player.sendMessage(Text.literal("Breadcrumbs Trailing: " + (enabled ? "ON" : "OFF")).formatted(enabled ? Formatting.GREEN : Formatting.RED), true);
 ClientPlayNetworking.send(new BreadcrumbTogglePayload(enabled));
-  }
-
+   }
 CRUMBS.removeIf(crumb -> (currentTime - crumb.timestamp) > LIFETIME);
-}
+ }
 public static void receiveCrumb(BreadcrumbDropPayload payload){
 CRUMBS.add(new Crumb(payload.pos(), payload.color(), System.currentTimeMillis()));
   }

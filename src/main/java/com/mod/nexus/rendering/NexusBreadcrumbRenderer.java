@@ -21,11 +21,10 @@ long age = currentTime - crumb.timestamp;
 if(age > NexusBreadcrumbHandler.LIFETIME)
 continue;
 long remainingTime = NexusBreadcrumbHandler.LIFETIME - age;
-int alpha = (int) ((remainingTime * 255) / NexusBreadcrumbHandler.LIFETIME);
-alpha = Math.max(0, Math.min(255, alpha)); 
+int alpha=(int)((remainingTime * 255) / NexusBreadcrumbHandler.LIFETIME);
+alpha = Math.max(0, Math.min(255, alpha));
 int rgb = crumb.color;
 int color = (alpha << 24) | (rgb & 0xFFFFFF);
-
 matrices.push();
 matrices.translate(crumb.pos.x - cameraPos.x, crumb.pos.y - cameraPos.y, crumb.pos.z - cameraPos.z);
 matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(-context.camera().getYaw()));
@@ -33,7 +32,7 @@ matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(context.camera().getPi
 matrices.scale(-0.025f, -0.025f, 0.025f);
 Matrix4f matrix = matrices.peek().getPositionMatrix();
 String dot = "•";
-client.textRenderer.draw(dot, -client.textRenderer.getWidth(dot) / 2f, 0, color, true, matrix, consumers, net.minecraft.client.font.TextRenderer.TextLayerType.NORMAL, 0, 15728880);
+client.textRenderer.draw(dot, -client.textRenderer.getWidth(dot) / 2f, 0, color, false, matrix, consumers, net.minecraft.client.font.TextRenderer.TextLayerType.NORMAL, 0, 15728880);
 matrices.pop();
   }
  }
