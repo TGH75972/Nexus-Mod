@@ -5,6 +5,8 @@ import com.mod.nexus.handler.NexusBreadcrumbHandler;
 import com.mod.nexus.handler.NexusSenseHandler;
 import com.mod.nexus.networking.PingPayload;
 import com.mod.nexus.networking.StatePayload;
+import com.mod.nexus.networking.BreadcrumbDropPayload;
+import com.mod.nexus.networking.SenseResultPayload;
 import com.mod.nexus.rendering.NexusGlyphRenderer;
 import com.mod.nexus.rendering.NexusBreadcrumbRenderer;
 import com.mod.nexus.rendering.NexusSenseRenderer;
@@ -22,9 +24,9 @@ public static KeyBinding breadcrumbToggleKey;
 public static KeyBinding senseKey;
 @Override
 public void onInitializeClient(){
-pingKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.nexus.ping",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_V,"category.nexus"));
-breadcrumbToggleKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.nexus.breadcrumbs",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_N,"category.nexus"));
-senseKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.nexus.sense",InputUtil.Type.KEYSYM,GLFW.GLFW_KEY_R,"category.nexus"));
+pingKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.nexus.ping", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_V, "category.nexus"));
+breadcrumbToggleKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.nexus.breadcrumbs", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_N, "category.nexus"));
+senseKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.nexus.sense", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_R, "category.nexus"));
 NexusPingHandler.init();
 ClientTickEvents.END_CLIENT_TICK.register(NexusActionHandler::clientTick);
 ClientTickEvents.END_CLIENT_TICK.register(NexusBreadcrumbHandler::clientTick);
@@ -37,12 +39,18 @@ WorldRenderEvents.AFTER_ENTITIES.register(NexusGlyphRenderer::render);
 WorldRenderEvents.AFTER_ENTITIES.register(NexusBreadcrumbRenderer::render);
 WorldRenderEvents.LAST.register(NexusSenseRenderer::render);
 ClientPlayNetworking.registerGlobalReceiver(PingPayload.ID, (payload, context)->{
-context.client().execute(() -> NexusPingHandler.receiveRemotePing(payload));
-});
+context.client().execute(()->NexusPingHandler.receiveRemotePing(payload));
+ });
 ClientPlayNetworking.registerGlobalReceiver(StatePayload.ID, (payload, context)->{
 context.client().execute(()->{
 NexusGlyphRenderer.PLAYER_STATES.put(payload.playerId(), payload.stateId());
   });
 });
-    }
-  }
+ClientPlayNetworking.registerGlobalReceiver(BreadcrumbDropPayload.ID, (payload, context)->{
+context.client().execute(()->NexusBreadcrumbHandler.receiveCrumb(payload));
+});
+ClientPlayNetworking.registerGlobalReceiver(SenseResultPayload.ID, (payload, context)->{
+context.client().execute(()->NexusSenseHandler.receiveSenseResults(payload));
+   });
+}
+ }

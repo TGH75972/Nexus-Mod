@@ -31,8 +31,8 @@ Text message = Text.literal("◆ " + sender + " pinged: " + payload.name()).form
 for(ServerPlayerEntity player : context.server().getPlayerManager().getPlayerList()){
 player.sendMessage(message, true);
 ServerPlayNetworking.send(player, payload);
-  }
-    });
+}
+  });
 });
 ServerPlayNetworking.registerGlobalReceiver(StatePayload.ID, (payload, context)->{
 ServerPlayerEntity sender = context.player();
@@ -42,9 +42,9 @@ if(state == 1){
 sender.getWorld().playSound(sender, sender.getX(), sender.getY(), sender.getZ(), PLOP_SOUND, SoundCategory.PLAYERS, 1.0f, 1.0f);
  }
 for(ServerPlayerEntity player : context.server().getPlayerManager().getPlayerList()){
-ServerPlayNetworking.send(player, new StatePayload(sender.getId(), state));
+ServerPlayNetworking.send(player, new StatePayload(sender.getUuid(), state));
   }
-   });
- });
+    });
+});
+  }
 }
-  }

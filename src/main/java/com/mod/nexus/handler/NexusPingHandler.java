@@ -19,6 +19,7 @@ import java.util.Random;
 public class NexusPingHandler{
 private static final List<ActivePing> activePings = new ArrayList<>();
 private static final Random RANDOM = new Random();
+private static long lastPingTime = 0;
 public static void init(){
 ClientTickEvents.END_CLIENT_TICK.register(client->{
 if(client.player == null || client.world == null)
@@ -34,9 +35,13 @@ if(hit != null && hit.getType() != HitResult.Type.MISS){
 Vec3d pos = hit.getPos();
 int entId = (hit instanceof EntityHitResult e) ? e.getEntity().getId() : -1;
 String name = (entId != -1) ? ((EntityHitResult)hit).getEntity().getDisplayName().getString() : client.world.getBlockState(((BlockHitResult)hit).getBlockPos()).getBlock().getName().getString();
+long currentTime = System.currentTimeMillis();
+if(currentTime - lastPingTime >= 2000){
 ClientPlayNetworking.send(new PingPayload(pos, entId, name));
+lastPingTime = currentTime;
+   }
+ }
   }
-}
 activePings.removeIf(p->{
 p.life--;
 if(p.life <= 0)
@@ -44,13 +49,13 @@ return true;
 Vec3d rPos = p.pos;
 if(p.lockedEntity != null && p.lockedEntity.isAlive()){
 rPos = p.lockedEntity.getPos().add(0, p.lockedEntity.getHeight() + 0.5, 0);
-  }
+}
 for(int i = 0; i < 2; i++){
 client.world.addParticle(ParticleTypes.ELECTRIC_SPARK, rPos.x + (RANDOM.nextDouble()-0.5)*0.3, rPos.y + (RANDOM.nextDouble()-0.5)*0.3, rPos.z + (RANDOM.nextDouble()-0.5)*0.3, 0, 0.05, 0);
-}
+ }
 return false;
-});
  });
+   });
 }
 public static void receiveRemotePing(PingPayload payload){
 net.minecraft.client.MinecraftClient client = net.minecraft.client.MinecraftClient.getInstance();
@@ -59,15 +64,16 @@ return;
 Entity ent = (payload.entityId() != -1) ? client.world.getEntityById(payload.entityId()) : null;
 activePings.add(new ActivePing(payload.pos(), ent));
 client.player.playSound(SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.0f);
-    }
+}
 private static class ActivePing{
 Vec3d pos;
 Entity lockedEntity;
 int life = 100;
-ActivePing(Vec3d p, Entity e){ 
-this.pos = p; 
-this.lockedEntity = e; 
-if(e != null) this.pos = e.getPos().add(0, e.getHeight() + 0.5, 0); 
-  }
+ActivePing(Vec3d p, Entity e){
+this.pos = p;
+this.lockedEntity = e;
+if(e != null)
+this.pos = e.getPos().add(0, e.getHeight() + 0.5, 0);
  }
+  }
 }
