@@ -1,4 +1,4 @@
-Nexus is a lightweight, high-performance utility mod designed to bridge the gap between navigation, combat awareness, and team communication. Whether you are playing solo or on a large multiplayer server, Nexus provides the tools you need to stay in control.
+**Nexus is a lightweight, high-performance utility mod designed to bridge the gap between navigation, combat awareness, and team communication. Whether you are playing solo or on a large multiplayer server, Nexus provides the tools you need to stay in control.**
 
 Key Features -
 
